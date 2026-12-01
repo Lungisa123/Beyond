@@ -2,6 +2,7 @@ from flask import Flask, render_template, session, redirect, url_for
 from flask_session import Session
 from tempfile import mkdtemp
 from itertools import cycle
+import numpy as np
 
 app = Flask(__name__)
 
@@ -21,10 +22,28 @@ def index():
 
 @app.route("/play/<int:row>/<int:col>")
 def play(row, col):
-    print(f"{row} {col}")
     # update board
     session["board"][row][col] = session["turn"]
 
+    # check if any player won
+   
+    # check diagonals
+    if len( set(np.diag(session["board"]))) <= 1 or len(set(np.diag(np.fliplr(session["board"])))) <= 1:
+        print(f"Player {session["turn"]}  won")
+     
+    # transpose col into rows
+    columns = np.transpose(session["board"]).tolist() 
+
+    # combine lists
+    rows = columns + session["board"]
+
+    # go through each row
+    for row in rows:
+        if None not in row:
+            if len(set(row)) <= 1 :
+                  print(f"Player {session["turn"]}  won")
+
+    
     # change turn
     if session["turn"] == "X":
         session["turn"] = "O"
