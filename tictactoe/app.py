@@ -1,6 +1,7 @@
 from flask import Flask, render_template, session, redirect, url_for
 from flask_session import Session
 from tempfile import mkdtemp
+from itertools import cycle
 
 app = Flask(__name__)
 
@@ -22,5 +23,12 @@ def index():
 def play(row, col):
     print(f"{row} {col}")
     # update board
-    session["board"][row][col] = "X"
+    session["board"][row][col] = session["turn"]
+
+    # change turn
+    if session["turn"] == "X":
+        session["turn"] = "O"
+    else:
+        session["turn"] = "X"       
+
     return redirect(url_for("index"))
