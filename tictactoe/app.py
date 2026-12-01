@@ -20,4 +20,7 @@ def index():
 
 @app.route("/play/<int:row>/<int:col>")
 def play(row, col):
+    print(f"{row} {col}")
+    # update board
+    session["board"][row][col] = "X"
     return redirect(url_for("index"))
