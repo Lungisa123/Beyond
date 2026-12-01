@@ -34,5 +34,16 @@
                 </tr>
             {% endfor %}
         </table>
+
+        <div>
+
+            <form action="{{ url_for('reset') }}">
+                <button type = "submit"> Reset </button>
+            </form>
+        </div>
+        
+
+
+
     </body>
 </html>

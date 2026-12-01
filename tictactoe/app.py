@@ -32,3 +32,9 @@ def play(row, col):
         session["turn"] = "X"       
 
     return redirect(url_for("index"))
+
+@app.route("/reset")
+def reset():
+    # reset board
+    session.clear()
+    return redirect("/")
