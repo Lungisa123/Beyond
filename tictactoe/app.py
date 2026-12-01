@@ -25,9 +25,12 @@ def play(row, col):
     # update board
     session["board"][row][col] = session["turn"]
 
-    # check if any player won
+    # check if any player won #
+
+    # get diagonals of the matrix
     diag = np.diag( session["board"])
     opp_diag = np.diag(np.fliplr(session["board"]))
+
     # check diagonals
     if len( set(opp_diag))  <= 1 and None not in opp_diag or len(set(diag)) <= 1 and None not in diag:
         return render_template("game.html", game=session["board"], turn=session["turn"], message = f"Player {session["turn"] } Won")
@@ -43,8 +46,7 @@ def play(row, col):
     for row in rows:
         if None not in row:
             if len(set(row)) <= 1 :
-                  print(f"Player {session["turn"]}  won")
-
+                return render_template("game.html", game=session["board"],  message = f"Player {session["turn"] } Won")
     
     # change turn
     if session["turn"] == "X":
