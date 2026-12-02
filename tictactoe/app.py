@@ -1,7 +1,6 @@
 from flask import Flask, render_template, session, redirect, url_for
 from flask_session import Session
 from tempfile import mkdtemp
-from itertools import cycle
 import numpy as np
 
 app = Flask(__name__)
@@ -15,7 +14,8 @@ Session(app)
 def index():
 
     if "board" not in session:
-        session["board"] = [[None, None, None], [None, None, None], [None, None, None]]
+        size = 3
+        session["board"] = [[None] * 3 for _ in range(size) ]
         session["turn"] = "X"
 
     return render_template("game.html", game=session["board"], turn=session["turn"])
