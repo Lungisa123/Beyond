@@ -15,7 +15,7 @@ def index():
 
     if "board" not in session:
         size = 3
-        session["board"] = [[None] * 3 for _ in range(size) ]
+        session["board"] = [[None] * size for _ in range(size) ]
         session["turn"] = "X"
 
     return render_template("game.html", game=session["board"], turn=session["turn"])
