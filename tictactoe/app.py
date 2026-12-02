@@ -33,7 +33,7 @@ def play(row, col):
 
     # check diagonals
     if len( set(opp_diag))  <= 1 and None not in opp_diag or len(set(diag)) <= 1 and None not in diag:
-        return render_template("game.html", game=session["board"], turn=session["turn"], message = f"Player {session["turn"] } Won")
+        return render_template("game.html", game=session["board"], turn=session["turn"], message = f"Player {session['turn'] } Won")
         
      
     # transpose col into rows
