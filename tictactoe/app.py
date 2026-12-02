@@ -46,7 +46,7 @@ def play(row, col):
     for row in rows:
         if None not in row:
             if len(set(row)) <= 1 :
-                return render_template("game.html", game=session["board"],  message = f"Player {session["turn"] } Won")
+                return render_template("game.html", game=session["board"],  message = f"Player {session['turn'] } Won")
 
     
     # change turn
