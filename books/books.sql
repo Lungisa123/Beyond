@@ -1,7 +1,6 @@
-CREATE TABLE author(
+CREATE TABLE authors(
 "id" INTEGER PRIMARY KEY,
-"full_name" TEXT NOT NULL
-
+"full_name" TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE book(
