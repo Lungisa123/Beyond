@@ -18,6 +18,14 @@ def index():
 
     if request.method == "POST":
 
+        factor = request.get.factor
+
+        if factor:
+            try:
+                factor = float(factor)
+            except:
+                return "incorrect type"
+
         if "audio" not in request.files:
             return "No file selected"
         
