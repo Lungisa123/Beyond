@@ -12,5 +12,13 @@
             <input type="file" name="audio" >
             <button type="submit">Upload</button>
         </form>
+
+
+        {% if filename %}
+        <div></div>]pp
+        <audio src="static/{{filename}}" controls ></audio>
+        {% else %}
+          Something is off
+        {% endif %}
 </body>
 </html>

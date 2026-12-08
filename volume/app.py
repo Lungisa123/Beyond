@@ -4,15 +4,24 @@ import os
 app = Flask(__name__)
 
 
-@app.route("/", methods = ["POST, GET"])
+@app.route("/", methods = ["POST", "GET"])
 def index():
 
-    if method.request = "POST":
+    if request.method == "POST":
 
         if "audio" not in request.files:
-            return "no file selected"
+            return "No file selected"
+        
+        audio = request.files["audio"]
 
+        if audio.filename == "":
+            return "No file selected"
 
+        if audio.filename.lower().endswith(".wav"):
+            filename = secure_filename(audio.filename)
+            audio.save(os.path.join("static/", filename))
+
+            return render_template("index.html", filename = filename)
 
     else:
         return render_template("index.html")
