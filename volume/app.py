@@ -18,7 +18,7 @@ def index():
 
     if request.method == "POST":
 
-        factor = request.get.factor
+        factor = request.form.get("factor")
 
         if factor:
             try:
@@ -38,7 +38,7 @@ def index():
             filename = secure_filename(audio.filename)
             audio.save(os.path.join("static/", filename))
 
-            result = process(f"static/{filename}".encode(), "static/output.wav".encode(), 0.5)
+            result = process(f"static/{filename}".encode(), "static/output.wav".encode(), factor)
 
             return render_template("index.html", filename = filename)
 
