@@ -1,8 +1,17 @@
 from flask import Flask, render_template, request
 from werkzeug.utils import secure_filename
-import os
+import os, ctypes
 app = Flask(__name__)
 
+# import the C function
+volume = ctypes.CDLL("./volume.so")
+process = volume.volume_factor
+
+# function input types
+process.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_float]
+
+# function return type
+process.restype = ctypes.c_int
 
 @app.route("/", methods = ["POST", "GET"])
 def index():
@@ -20,6 +29,8 @@ def index():
         if audio.filename.lower().endswith(".wav"):
             filename = secure_filename(audio.filename)
             audio.save(os.path.join("static/", filename))
+
+            result = process(f"static/{filename}".encode(), "static/output.wav".encode(), 0.5)
 
             return render_template("index.html", filename = filename)
 

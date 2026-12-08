@@ -48,5 +48,5 @@ int volume_factor(char * input_st, char * output_st, float factor)
     // Close files
     fclose(input);
     fclose(output);
-    return 0;+++
+    return 0;
 }
