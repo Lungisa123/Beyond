@@ -6,4 +6,11 @@ app = Flask(__name__)
 
 @app.route("/", methods = ["POST", "GET"])
 def index():
-    return render_template("index.html")
+
+    if method.request == "POST":
+        query = request.form.get("query")
+
+        return render_template("index.html")
+
+    else:
+        return render_template("index.html")
