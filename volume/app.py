@@ -18,14 +18,6 @@ def index():
 
     if request.method == "POST":
 
-        factor = request.form.get("factor")
-
-        if factor:
-            try:
-                factor = float(factor)
-            except:
-                return "incorrect type"
-
         if "audio" not in request.files:
             return "No file selected"
         
@@ -35,12 +27,28 @@ def index():
             return "No file selected"
 
         if audio.filename.lower().endswith(".wav"):
+            global filename
             filename = secure_filename(audio.filename)
             audio.save(os.path.join("static/", filename))
 
-            result = process(f"static/{filename}".encode(), "static/output.wav".encode(), factor)
 
             return render_template("index.html", filename = filename)
 
     else:
         return render_template("index.html")
+
+
+@app.route("/factor", methods = ["POST"])
+def factor():
+    
+    if filename is None:
+        return yhoo
+
+    if request.method == "POST":
+        factor = request.form.get("factor", type = float)
+
+        if factor and factor > 0:
+        
+            result = process(f"static/{filename}".encode(), "static/output.wav".encode(), factor)
+
+            return render_template("output.html", filename = filename)
