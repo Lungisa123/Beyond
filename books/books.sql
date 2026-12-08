@@ -1,0 +1,15 @@
+CREATE TABLE author(
+"id" INTEGER PRIMARY KEY,
+"full_name" TEXT NOT NULL
+
+);
+
+CREATE TABLE book(
+"id" INTEGER PRIMARY KEY,
+"isbn"  TEXT NOT NULL UNIQUE,
+"year" INTEGER NOT NULL,
+"title" TEXT NOT NULL,
+"author_id" INTEGER NOT NULL,
+FOREIGN KEY(author_id) REFERENCES author(id)
+
+);
