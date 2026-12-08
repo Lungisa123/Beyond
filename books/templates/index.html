@@ -45,7 +45,7 @@
   </tbody>
 </table>
  {% else %}
-       <h3>No Result found</h3>
+ <h3>{{ message if message else 'Search Books by Title or Author' }}</h3>
  {% endif %}
 </body>
 </html>

@@ -16,8 +16,12 @@ def index():
                             WHERE books.title LIKE ? 
                             OR authors.full_name LIKE ?""",
                             '%' + query + '%', '%' + query + '%' )
+        
+        if results:
+            return render_template("index.html", results = results)
+        else:
+            return render_template("index.html", message = "No results Found")
 
-        return render_template("index.html", results = results)
 
     else:
         return render_template("index.html")
