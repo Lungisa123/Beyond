@@ -1,10 +1,5 @@
 import csv
-import os
-from cs50 import SQL
-
-# connection
-db = SQL("sqlite:///books.db")
-
+from database import db
 # move csv data to the db
 def main():
     with open("books.csv", newline="") as f:
