@@ -7,10 +7,17 @@ app = Flask(__name__)
 @app.route("/", methods = ["POST", "GET"])
 def index():
 
-    if method.request == "POST":
+    if request.method == "POST":
         query = request.form.get("query")
 
-        return render_template("index.html")
+        results = db.execute("""SELECT * FROM books 
+                            INNER JOIN authors 
+                            ON authors.id = books.author_id
+                            WHERE books.title LIKE ? 
+                            OR authors.full_name LIKE ?""",
+                            '%' + query + '%', '%' + query + '%' )
+
+        return render_template("index.html", results = results)
 
     else:
         return render_template("index.html")

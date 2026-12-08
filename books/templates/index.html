@@ -12,8 +12,21 @@
 
       <form action="/" method="post">
 
-        <input type="text" name="query" id="">
-        
+        <input type="text" name="query" required placeholder="Search for book">
+       
+        <button type="submit">Search</button>
       </form>
+
+      {% if results %}
+
+          {% for result in results %}
+
+            <h3>{{ result.title  }} {{ result.full_name }} {{ result.year  }} {{ result.isbn  }}</h3>
+
+          {% endfor %}
+       
+      {% else %}
+       <h3>No Result found</h3>
+      {% endif %}
 </body>
 </html>
