@@ -1,5 +1,6 @@
 import csv
 from database import db
+
 # move csv data to the db
 def main():
     with open("books.csv", newline="") as f:
@@ -9,7 +10,7 @@ def main():
         for row in reader:
 
             # The combination of the UNIQUE condition and IGNORE ensures we only insert unique authors
-            #db.execute("INSERT OR IGNORE INTO authors (full_name) VALUES (?)",row["author"].strip())
+            db.execute("INSERT OR IGNORE INTO authors (full_name) VALUES (?)",row["author"].strip())
 
             # insert books in the db
             #Aproach#
