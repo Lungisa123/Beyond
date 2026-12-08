@@ -3,12 +3,12 @@ CREATE TABLE authors(
 "full_name" TEXT NOT NULL UNIQUE
 );
 
-CREATE TABLE book(
+CREATE TABLE books(
 "id" INTEGER PRIMARY KEY,
 "isbn"  TEXT NOT NULL UNIQUE,
 "year" INTEGER NOT NULL,
 "title" TEXT NOT NULL,
 "author_id" INTEGER NOT NULL,
-FOREIGN KEY(author_id) REFERENCES author(id)
+FOREIGN KEY(author_id) REFERENCES authors(id)
 
 );
