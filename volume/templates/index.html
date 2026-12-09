@@ -14,8 +14,17 @@
             <button type="submit">Upload</button>
         </form>
  <br>
+
+         {% if filename %}
+        <div>
+        <audio src="static/{{filename}}" controls ></audio>
+
+        </div>
+        {% else %}
+          Something is off
+        {% endif %}
  <br>
-        <form action="/factor" method="post">
+        <form action="/" method="post">
 
             <input type="number" name = "factor" required  step="any" min="0">
             <input type="hidden" name="step" value="{{af}}" required>
@@ -23,9 +32,9 @@
         </form>
 
 
-        {% if filename %}
+        {% if output %}
         <div>
-        <audio src="static/{{filename}}" controls ></audio>
+        <audio src="static/{{output}}" controls ></audio>
 
         </div>
         {% else %}

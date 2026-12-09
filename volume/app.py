@@ -58,10 +58,16 @@ def index():
                     audio.save(os.path.join("static/", filename))
 
 
-                    return render_template("index.html", filename = filename)
+                    return render_template("index.html", filename = session["file_name"])
 
             case value if value == af:
-                return "sho"
+                factor = request.form.get("factor", type = float)
+
+                if factor and factor > 0:
+        
+                result = process(f"static/{filename}".encode(), "static/output.wav".encode(), factor)
+
+                return render_template("index.html.html", filename = session["file_name"], output = "output.wav")
 
 
             case _:
