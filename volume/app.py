@@ -35,7 +35,7 @@ def index():
         step = request.form.get("step")
 
         if not step:
-            return "Not found",404
+            return "Not found Lol",404
 
 
         match step:
@@ -58,16 +58,16 @@ def index():
                     audio.save(os.path.join("static/", filename))
 
 
-                    return render_template("index.html", filename = session["file_name"])
+                    return render_template("index.html", filename = session["file_name"], af = af, up = up)
 
             case value if value == af:
                 factor = request.form.get("factor", type = float)
 
                 if factor and factor > 0:
         
-                result = process(f"static/{filename}".encode(), "static/output.wav".encode(), factor)
+                    result = process(f"static/{session["file_name"]}".encode(), "static/output.wav".encode(), factor)
 
-                return render_template("index.html.html", filename = session["file_name"], output = "output.wav")
+                    return render_template("index.html", filename = session["file_name"], output = "output.wav", af = af, up = up)
 
 
             case _:
