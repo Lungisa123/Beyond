@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, session
 from flask_session import Session
 from werkzeug.utils import secure_filename
+from tempfile import mkdtemp
 import os, ctypes
 # make use of sessions  to ensure data is not lost
 
@@ -22,14 +23,24 @@ process.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_float]
 # function return type
 process.restype = ctypes.c_int
 
+# global variables
+up = "upload_file"
+af = "audio_factor"
+
 @app.route("/", methods = ["POST", "GET"])
 def index():
 
     if request.method == "POST":
 
+        step = request.form.get("step")
+
+        if not step:
+            return "Not found",404
+
+
         match step:
 
-            case value if value = "upload_file"
+            case value if value == up:
                 if "audio" not in request.files:
                     return "No file selected"
         
@@ -49,8 +60,15 @@ def index():
 
                     return render_template("index.html", filename = filename)
 
+            case value if value == af:
+                return "sho"
+
+
+            case _:
+                return "Not found",404
+
     else:
-        return render_template("index.html")
+        return render_template("index.html", af = af, up = up)
 
 
 @app.route("/factor", methods = ["POST"])

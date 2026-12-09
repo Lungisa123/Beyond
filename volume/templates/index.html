@@ -10,6 +10,7 @@
 
         <form action="/" method="post" enctype="multipart/form-data" accept=".wav">
             <input type="file" name="audio" required >
+            <input type = 'hidden' value = "{{up}}" name = "step" required>
             <button type="submit">Upload</button>
         </form>
  <br>
@@ -17,6 +18,7 @@
         <form action="/factor" method="post">
 
             <input type="number" name = "factor" required  step="any" min="0">
+            <input type="hidden" name="step" value="{{af}}" required>
             <button type="submit">Apply</button>
         </form>
 
