@@ -1,7 +1,16 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
+from flask_session import Session
 from werkzeug.utils import secure_filename
 import os, ctypes
+# make use of sessions  to ensure data is not lost
+
 app = Flask(__name__)
+
+app.config["SESSION_FILE_DIR"] = mkdtemp()
+app.config["SESSION_PERMANENT"] = False
+app.config["SESSION_TYPE"] = "filesystem"
+Session(app)
+
 
 # import the C function
 volume = ctypes.CDLL("./volume.so")
@@ -18,21 +27,27 @@ def index():
 
     if request.method == "POST":
 
-        if "audio" not in request.files:
-            return "No file selected"
+        match step:
+
+            case value if value = "upload_file"
+                if "audio" not in request.files:
+                    return "No file selected"
         
-        audio = request.files["audio"]
+                audio = request.files["audio"]
 
-        if audio.filename == "":
-            return "No file selected"
+                if audio.filename == "":
+                    return "No file selected"
 
-        if audio.filename.lower().endswith(".wav"):
-            global filename
-            filename = secure_filename(audio.filename)
-            audio.save(os.path.join("static/", filename))
+                if audio.filename.lower().endswith(".wav"):
+
+                    # get name of the file
+                    filename = secure_filename(audio.filename)
+                    session["file_name"] = filename
+                    # save file in static folder
+                    audio.save(os.path.join("static/", filename))
 
 
-            return render_template("index.html", filename = filename)
+                    return render_template("index.html", filename = filename)
 
     else:
         return render_template("index.html")
