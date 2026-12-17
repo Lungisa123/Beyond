@@ -59,6 +59,8 @@ def index():
 
 
                     return render_template("index.html", filename = session["file_name"], af = af, up = up)
+                else:
+                    return "wav files only"
 
             case value if value == af:
                 factor = request.form.get("factor", type = float)

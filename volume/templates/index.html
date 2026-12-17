@@ -3,39 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <title>Volume</title>
 </head>
-<body> 
-        <h1>VOLUME</h1>
+    <style>
+      body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .vol-nav { background: #00005c; padding: 10px 0; }
+      .vol-nav .navbar-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; padding-left: 16px; }
+      .vol-nav img { width: 32px; height: 32px; }
+      .vol-wrap { max-width: 480px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+      .vol-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.25); color: #212529; }
+      .vol-card h1, .vol-card h3 { font-size: 16px; font-weight: 600; margin: 0 0 12px; text-transform: none; }
+      .vol-card form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+      .vol-card input[type="file"], .vol-card input[type="number"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #212529; font-size: 15px; }
+      .vol-card button { background: #212529 ; color: #fff; border: 0; border-radius: 8px; padding: 11px; font-size: 15px; font-weight: 500; cursor: pointer; }
+      .vol-card button:hover { background: black; }
+      .vol-card audio { width: 100%; }
+    </style>
+
+<body style="background-color: #212529;" > 
+  <nav class="navbar bg-2 fg-2">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="static/volume-icon.svg" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+      Volume
+    </a>
+  </div>
+</nav>
+
+
+<main class="vol-wrap">
+
+  <div class="vol-card">
 
         <form action="/" method="post" enctype="multipart/form-data" accept=".wav">
             <input type="file" name="audio" required >
             <input type = 'hidden' value = "{{up}}" name = "step" required>
             <button type="submit">Upload</button>
         </form>
- <br>
+  </div>
 
          {% if filename %}
-        <div>
+          <div class="vol-card">
+
           <h1>ORIGINAL</h1>
         <audio src="static/{{filename}}" controls ></audio>
 
         </div>
         {% else %}
-          Something is off
+        
         {% endif %}
  <br>
+   <div class="vol-card">
+
       <h3>Volume factor</h3>
+
+      
+
         <form action="/" method="post">
 
             <input type="number" name = "factor" required  step="any" min="0">
             <input type="hidden" name="step" value="{{af}}" required>
             <button type="submit">Apply</button>
         </form>
+   </div>
 
 
         {% if output %}
-        <div>
+                   <div class="vol-card">
+
+        
           <h1>OUTPUT</h1>
         <audio src="static/{{output}}" controls ></audio>
 
