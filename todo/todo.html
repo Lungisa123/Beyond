@@ -24,6 +24,7 @@
                     return (
                         <div>
                             <h1>Tasks</h1>
+                            <h2>Number of tasks : {this.state.tasks.length} </h2>
                             <ul>
                                 {this.state.tasks.map((task, i) =>
                                     <li key={i}>
