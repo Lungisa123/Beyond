@@ -28,7 +28,8 @@
                             <ul>
                                 {this.state.tasks.map((task, i) =>
                                     <li key={i}>
-                                        {task}
+                                       <button onClick = {() =>this.removeTask(i)}  >Remove</button> {task}
+
                                     </li>
                                 )}
                             </ul>
@@ -54,6 +55,16 @@
 
                     }))
                 }
+
+                removeTask = (i) =>{
+                    this.setState(state =>({
+
+                        tasks: this.state.tasks.filter((task, j) => j != i)
+
+                    }));
+
+                }
+
             }
 
             ReactDOM.render(<App />, document.querySelector("#app"));
