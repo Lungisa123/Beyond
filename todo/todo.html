@@ -47,7 +47,10 @@
 
                 addTask = () => {
                     this.setState(state => ({
-                        tasks: [...state.tasks, state.input]
+                    
+                        tasks: [...state.tasks, state.input],
+                        input : ""
+
                     }))
                 }
             }
