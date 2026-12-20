@@ -18,3 +18,7 @@
 ## WAV files store audio as samples.
 ### When you record audio, the computer does not store your voice but it breaks the audio into thousands small measurements called samples. Each sample is a number representing how strong the sound is at a particular point.so Scaling each sample value by a given factor has the effect of changing the volume of the audio. This project takes an audio file (WAV) as input and allows you to enter a factor to change its volume.
 ![volume screenshot](images/volume.png)
+
+# TODO
+![volume screenshot](images/todo.png)
+
